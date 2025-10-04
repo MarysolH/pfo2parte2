@@ -1,17 +1,20 @@
-# Imagen base
+# Imagen base de Node.js
 FROM node:20
 
-# Directorio de trabajo
+# Directorio de trabajo dentro del contenedor
 WORKDIR /usr/src/app
 
 # Copiamos package.json
 COPY package*.json ./
 
-# Instalamos dependencias (aunque no hay externas)
+# Instalamos dependencias 
 RUN npm install
 
-# Copiamos el resto del proyecto
+# Copiamos todo el proyecto al contenedor
 COPY . .
 
-# Comando por defecto
-CMD ["node", "index.js"]
+# Puerto que expone la app
+EXPOSE 8080
+
+# Comando para ejecutar la aplicación
+CMD ["npm", "start"]
